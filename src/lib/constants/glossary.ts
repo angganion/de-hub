@@ -344,4 +344,78 @@ export const GLOSSARY: GlossaryTerm[] = [
         example: "An Airflow DAG retries a failed API extraction with exponential backoff, switches to a backup endpoint if it persists, and alerts only if all strategies fail.",
         category: "Engineering Principles"
     },
+
+    // ── Modern Tools & 2026 Additions ────────────────────────
+    {
+        term: "DuckDB",
+        definition: "An in-process SQL OLAP database engine designed for analytical workloads. Runs inside your application with zero external dependencies, like 'SQLite for analytics.' Supports direct queries on Parquet, CSV, and S3.",
+        example: "duckdb.sql(\"SELECT * FROM 's3://bucket/data.parquet' WHERE year = 2026\") — queries S3 Parquet files directly without downloading.",
+        category: "Processing"
+    },
+    {
+        term: "Polars",
+        definition: "A lightning-fast DataFrame library written in Rust with Python bindings. Uses Apache Arrow columnar format, lazy evaluation with query optimization, and true multi-threaded execution — 10-100x faster than Pandas.",
+        example: "pl.scan_parquet('*.parquet').filter(pl.col('x') > 10).group_by('cat').agg(pl.sum('val')).collect()",
+        category: "Processing"
+    },
+    {
+        term: "Software-Defined Asset (Dagster)",
+        definition: "A declarative definition of a data asset including its computation logic, dependencies, and metadata. The foundation of Dagster's asset-centric orchestration paradigm, contrasting with Airflow's task-centric approach.",
+        example: "@asset(deps=[raw_orders]) def clean_orders(): ... — declares an asset with its upstream dependency.",
+        category: "Orchestration"
+    },
+    {
+        term: "Semantic Layer",
+        definition: "An abstraction that sits between the data warehouse and business intelligence tools, providing a consistent, business-friendly view of metrics and dimensions. Ensures all consumers use the same metric definitions.",
+        example: "dbt Semantic Layer defines 'revenue' as SUM(amount) WHERE status='completed', ensuring Looker, Tableau, and APIs all compute it identically.",
+        category: "Architecture"
+    },
+    {
+        term: "Data Product",
+        definition: "A self-contained, discoverable unit of data with clear ownership, quality guarantees, SLAs, and documentation. Central to Data Mesh philosophy where domain teams publish data as products for organizational consumption.",
+        example: "The Payments team publishes a 'payment_transactions' data product with schema docs, freshness SLA of 1 hour, and quality score > 99%.",
+        category: "Architecture"
+    },
+    {
+        term: "Apache Arrow",
+        definition: "A cross-language development platform for in-memory columnar data. Provides a standardized memory format enabling zero-copy data sharing between systems (Spark, Pandas, Polars, DuckDB) without serialization overhead.",
+        example: "Polars DataFrame → zero-copy conversion to DuckDB → query via SQL — no data copying because both use Arrow format.",
+        category: "Data Format"
+    },
+    {
+        term: "Materialized View",
+        definition: "A database object that stores the result of a query physically, unlike a regular view which re-executes the query each time. Refreshed periodically or incrementally for better read performance at the cost of storage.",
+        example: "CREATE MATERIALIZED VIEW daily_revenue AS SELECT date, SUM(amount) FROM orders GROUP BY date — pre-computes daily revenue for fast dashboard queries.",
+        category: "Database"
+    },
+    {
+        term: "Data Lakehouse Open Table Format",
+        definition: "File-based table formats (Apache Iceberg, Delta Lake, Apache Hudi) that bring ACID transactions, schema evolution, and time travel to data lakes stored on object storage (S3/GCS/ADLS).",
+        example: "Apache Iceberg enables Spark, Trino, and Flink to concurrently read/write the same table on S3 with ACID guarantees.",
+        category: "Storage"
+    },
+    {
+        term: "Predicate Pushdown",
+        definition: "A query optimization technique that pushes filter conditions down to the data source layer, reducing the amount of data read from storage. Particularly effective with columnar formats like Parquet.",
+        example: "WHERE order_date > '2026-01-01' pushes the date filter to the Parquet reader, skipping row groups where max(order_date) < '2026-01-01'.",
+        category: "Processing"
+    },
+    {
+        term: "Data Drift",
+        definition: "Unexpected changes in data schema, volume, distribution, or semantics over time. Schema drift is structural (new/removed columns); data drift is statistical (distribution shifts). Both can break downstream pipelines.",
+        example: "A source API starts sending 'null' for a previously mandatory field, causing downstream aggregations to produce incorrect results.",
+        category: "Data Governance"
+    },
+    {
+        term: "Orchestration vs Choreography",
+        definition: "Orchestration: a central coordinator (Airflow, Dagster) manages workflow execution. Choreography: services react to events independently without central control. Orchestration offers visibility; choreography offers loose coupling.",
+        example: "Orchestrated: Airflow triggers extract → transform → load. Choreographed: order_created event triggers independent inventory, payment, and notification services.",
+        category: "Architecture"
+    },
+    {
+        term: "Dead Letter Queue (DLQ)",
+        definition: "A separate queue or storage location for messages that cannot be processed successfully after multiple retries. Prevents poison messages from blocking the main processing pipeline while preserving them for analysis.",
+        example: "Kafka consumer sends malformed JSON messages to a 'orders-dlq' topic after 3 failed parse attempts, keeping the main consumer running.",
+        category: "Ingestion"
+    },
 ];

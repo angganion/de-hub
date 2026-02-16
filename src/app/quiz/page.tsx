@@ -192,6 +192,146 @@ const QUESTIONS: Question[] = [
         explanation: "Data as a product means domain teams own their data and treat it like a software product: with quality guarantees, SLAs, documentation, discoverability, and interoperability standards.",
         source: "Fundamentals Ch.3 / 2026 Trends",
         topic: "Architecture"
+    },
+    {
+        id: "q16",
+        question: "DuckDB is best described as:",
+        options: [
+            "A distributed SQL data warehouse",
+            "An in-process OLAP database (SQLite for analytics)",
+            "A cloud-native stream processing engine",
+            "A NoSQL document store"
+        ],
+        correctIndex: 1,
+        explanation: "DuckDB runs entirely in-process (no server) with zero dependencies. It's designed for analytical queries on local files (Parquet, CSV) and is often called 'SQLite for analytics.' Not distributed — single-node only.",
+        source: "2026 Trends",
+        topic: "Tools"
+    },
+    {
+        id: "q17",
+        question: "Why is Polars significantly faster than Pandas for large datasets?",
+        options: [
+            "It uses GPU acceleration by default",
+            "It's written in Rust with Apache Arrow format and lazy evaluation",
+            "It compresses data more efficiently",
+            "It runs on distributed clusters"
+        ],
+        correctIndex: 1,
+        explanation: "Polars gains speed from: (1) Rust — compiled, no GIL, true multi-threading, (2) Apache Arrow — cache-friendly columnar format, (3) lazy evaluation — query optimizer eliminates unnecessary work. It's single-node, not distributed.",
+        source: "2026 Trends",
+        topic: "Tools"
+    },
+    {
+        id: "q18",
+        question: "In Dagster, what is a 'Software-Defined Asset'?",
+        options: [
+            "A cloud infrastructure resource managed by Terraform",
+            "A declarative definition of a data asset with its computation and dependencies",
+            "A pre-built machine learning model",
+            "A database table created by SQL DDL"
+        ],
+        correctIndex: 1,
+        explanation: "A Software-Defined Asset (SDA) declares that a data asset EXISTS, HOW to compute it, and WHAT it depends on. This asset-centric paradigm contrasts with Airflow's task-centric model and enables native lineage, freshness monitoring, and materialization tracking.",
+        source: "2026 Trends",
+        topic: "Orchestration"
+    },
+    {
+        id: "q19",
+        question: "What is a Dead Letter Queue (DLQ) used for?",
+        options: [
+            "Storing encrypted messages for compliance",
+            "Routing unprocessable messages to a separate queue for analysis",
+            "Queueing messages for scheduled delivery",
+            "Archiving old data to cold storage"
+        ],
+        correctIndex: 1,
+        explanation: "A DLQ captures messages that failed processing after multiple retries. This prevents 'poison messages' from blocking the main pipeline while preserving them for debugging and root cause analysis.",
+        source: "Fundamentals Ch.7",
+        topic: "Stream Processing"
+    },
+    {
+        id: "q20",
+        question: "In dbt, what does the {{ ref('model_name') }} function do?",
+        options: [
+            "References an external API endpoint",
+            "Creates a dependency between models and handles cross-database references",
+            "Imports a Python library",
+            "Caches the model results in memory"
+        ],
+        correctIndex: 1,
+        explanation: "ref() is dbt's core function for model dependencies. It tells dbt the execution order, enables lineage tracking, and handles environment-specific schema references (dev vs prod). Always use ref() instead of hardcoded table names.",
+        source: "dbt Best Practices",
+        topic: "Transformation"
+    },
+    {
+        id: "q21",
+        question: "What is 'predicate pushdown' in query optimization?",
+        options: [
+            "Pushing computations to GPU",
+            "Pre-computing aggregates in materialized views",
+            "Pushing filter conditions to the data source to reduce I/O",
+            "Splitting a query across multiple nodes"
+        ],
+        correctIndex: 2,
+        explanation: "Predicate pushdown moves WHERE filters down to the storage layer. For Parquet files, this means skipping entire row groups based on column statistics (min/max), dramatically reducing the amount of data read from disk or S3.",
+        source: "DDIA Ch.3",
+        topic: "Processing"
+    },
+    {
+        id: "q22",
+        question: "Which Iceberg feature allows querying data as it existed at a specific point in time?",
+        options: [
+            "Schema Evolution",
+            "Hidden Partitioning",
+            "Time Travel",
+            "Partition Evolution"
+        ],
+        correctIndex: 2,
+        explanation: "Time Travel queries historical snapshots: SELECT * FROM table FOR SYSTEM_TIME AS OF '2026-01-15'. Each write creates a new snapshot; old snapshots are retained (until expired), enabling point-in-time queries and rollbacks.",
+        source: "Fundamentals Ch.6",
+        topic: "Storage"
+    },
+    {
+        id: "q23",
+        question: "What is the key difference between orchestration and choreography in data architectures?",
+        options: [
+            "Orchestration is synchronous, choreography is asynchronous",
+            "Orchestration uses a central coordinator; choreography uses decentralized event reactions",
+            "Orchestration is for batch, choreography is for streaming",
+            "There is no difference — they are synonyms"
+        ],
+        correctIndex: 1,
+        explanation: "Orchestration (Airflow, Dagster) uses a central coordinator that manages workflow execution. Choreography has services react independently to events with no central control. Orchestration provides visibility; choreography provides loose coupling.",
+        source: "Fundamentals Ch.2",
+        topic: "Architecture"
+    },
+    {
+        id: "q24",
+        question: "What is the main advantage of Apache Arrow as an in-memory format?",
+        options: [
+            "It compresses data smaller than any other format",
+            "It enables zero-copy data sharing between systems without serialization",
+            "It only works with Python applications",
+            "It provides encryption at rest"
+        ],
+        correctIndex: 1,
+        explanation: "Arrow's standardized columnar memory format means systems like Polars, DuckDB, Spark, and Pandas can share data without serialization/deserialization overhead — zero-copy transfer. This dramatically speeds up data interchange.",
+        source: "2026 Trends",
+        topic: "Storage"
+    },
+    {
+        id: "q25",
+        question: "In data observability, the 'five pillars' include all of the following EXCEPT:",
+        options: [
+            "Freshness",
+            "Schema",
+            "Encryption",
+            "Distribution"
+        ],
+        correctIndex: 2,
+        explanation: "The five pillars of data observability are: Freshness (is data up-to-date?), Volume (did the expected amount arrive?), Schema (did the structure change?), Distribution (are values within expected ranges?), and Lineage (where did data come from?). Encryption is a security concern, not observability.",
+        source: "Fundamentals Ch.4",
+        topic: "Data Governance"
     }
 ];
 

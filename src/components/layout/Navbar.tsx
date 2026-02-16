@@ -6,11 +6,14 @@ import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import {
     Database, LayoutGrid, Map, Box, GitCompare, Book,
-    BookOpen, RefreshCw, Code2, TrendingUp, Brain, Menu, X
+    BookOpen, RefreshCw, Code2, TrendingUp, Brain, Menu, X,
+    MessageSquare, Briefcase, Server, BookMarked, FolderKanban,
+    ShieldCheck, Sparkles, Search
 } from "lucide-react";
 import { useState, useEffect } from "react";
 
 const NAV_ITEMS = [
+    // Core learning
     { name: "Pipeline", href: "/", icon: Database },
     { name: "Tools", href: "/tools", icon: LayoutGrid },
     { name: "Roadmap", href: "/roadmap", icon: Map },
@@ -22,6 +25,15 @@ const NAV_ITEMS = [
     { name: "Trends", href: "/trends", icon: TrendingUp },
     { name: "Quiz", href: "/quiz", icon: Brain },
     { name: "Glossary", href: "/glossary", icon: Book },
+    // New features
+    { name: "Interview", href: "/interview", icon: MessageSquare },
+    { name: "Careers", href: "/careers", icon: Briefcase },
+    { name: "Designs", href: "/designs", icon: Server },
+    { name: "Books", href: "/books", icon: BookMarked },
+    { name: "Projects", href: "/projects", icon: FolderKanban },
+    { name: "Practices", href: "/practices", icon: ShieldCheck },
+    { name: "AI", href: "/ai", icon: Sparkles },
+    { name: "Jobs", href: "/jobs", icon: Search },
 ];
 
 export const Navbar = () => {
@@ -65,7 +77,7 @@ export const Navbar = () => {
                 </button>
 
                 {/* Desktop nav */}
-                <div className="hidden md:flex items-center gap-0.5">
+                <div className="hidden md:flex items-center gap-0.5 overflow-x-auto scrollbar-none max-w-[calc(100vw-200px)]">
                     {NAV_ITEMS.map((item) => {
                         const isActive = pathname === item.href;
                         return (
@@ -113,7 +125,7 @@ export const Navbar = () => {
                             transition={{ duration: 0.2 }}
                             className="md:hidden mt-1 sm:mt-2 glass-panel bg-[#0d1525]/95 p-4 shadow-2xl mx-0 sm:mx-0 rounded-none sm:rounded-xl"
                         >
-                            <div className="grid grid-cols-3 gap-2">
+                            <div className="grid grid-cols-4 gap-2 max-h-[70vh] overflow-y-auto">
                                 {NAV_ITEMS.map((item) => {
                                     const isActive = pathname === item.href;
                                     return (

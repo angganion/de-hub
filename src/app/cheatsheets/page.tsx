@@ -100,6 +100,33 @@ const CHEATSHEETS: CheatSheet[] = [
             { title: "Consistency levels", code: `Linearizable (strongest)\n  → Every read sees the latest write immediately\n  → Expensive: requires coordination\n\nSequential Consistency\n  → All ops appear in a single total order\n\nCausal Consistency\n  → Causally related ops are ordered\n  → Good balance of consistency + performance\n\nEventual Consistency (weakest)\n  → Given time, all replicas converge\n  → Best performance + availability` },
             { title: "Consensus (Raft simplified)", code: `1. Leader Election: Nodes vote for a leader\n2. Log Replication: Leader sends entries to followers\n3. Commit: Once majority (quorum) acknowledges, entry is committed\n4. If leader fails: New election with term increment\n\nQuorum formula: Majority = floor(N/2) + 1\n  3 nodes → need 2 (tolerate 1 failure)\n  5 nodes → need 3 (tolerate 2 failures)` }
         ]
+    },
+    {
+        id: "docker",
+        title: "Docker for Data Engineers",
+        technology: "Docker",
+        color: "from-blue-500 to-cyan-500",
+        items: [
+            { title: "Dockerfile (Python app)", code: `FROM python:3.11-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nCMD ["python", "main.py"]`, notes: "Always use slim/alpine base images for smaller size" },
+            { title: "Docker Compose (Airflow + Postgres)", code: `version: '3.8'\nservices:\n  postgres:\n    image: postgres:15\n    environment:\n      POSTGRES_DB: airflow\n      POSTGRES_USER: airflow\n      POSTGRES_PASSWORD: airflow\n    volumes:\n      - pg_data:/var/lib/postgresql/data\n  airflow:\n    image: apache/airflow:2.9.0\n    depends_on: [postgres]\n    ports: ["8080:8080"]\n    volumes:\n      - ./dags:/opt/airflow/dags\nvolumes:\n  pg_data:` },
+            { title: "Essential commands", code: `# Build image\ndocker build -t my-app:latest .\n\n# Run container\ndocker run -d -p 8080:8080 --name app my-app:latest\n\n# View logs\ndocker logs -f app\n\n# Execute command in running container\ndocker exec -it app bash\n\n# List all containers (including stopped)\ndocker ps -a\n\n# Clean up everything\ndocker system prune -a --volumes` },
+            { title: "Multi-stage build (Spark)", code: `# Stage 1: Build\nFROM maven:3.9 AS builder\nCOPY pom.xml .\nRUN mvn dependency:go-offline\nCOPY src/ src/\nRUN mvn package -DskipTests\n\n# Stage 2: Runtime (much smaller)\nFROM apache/spark-py:3.5.0\nCOPY --from=builder /target/app.jar /opt/spark/jars/\nENTRYPOINT ["spark-submit", "/opt/spark/jars/app.jar"]`, notes: "Multi-stage builds reduce final image size by 70%+" },
+            { title: "Volume & network patterns", code: `# Named volume (persists data)\ndocker volume create pg_data\ndocker run -v pg_data:/var/lib/postgresql/data postgres:15\n\n# Bind mount (dev mode — live code reload)\ndocker run -v $(pwd)/src:/app/src my-app:dev\n\n# Custom network (service discovery by name)\ndocker network create data-net\ndocker run --network data-net --name kafka wurstmeister/kafka\ndocker run --network data-net my-consumer  # can reach "kafka:9092"` }
+        ]
+    },
+    {
+        id: "python-pandas",
+        title: "Python & Pandas",
+        technology: "Python",
+        color: "from-green-500 to-emerald-500",
+        items: [
+            { title: "Read / Write data", code: `import pandas as pd\n\n# Read\ndf = pd.read_csv("data.csv")\ndf = pd.read_parquet("data.parquet")\ndf = pd.read_json("data.json", lines=True)\ndf = pd.read_sql("SELECT * FROM orders", connection)\n\n# Write\ndf.to_parquet("output.parquet", index=False)\ndf.to_csv("output.csv", index=False)` },
+            { title: "Clean & Transform", code: `# Drop nulls & duplicates\ndf = df.dropna(subset=["id", "email"])\ndf = df.drop_duplicates(subset=["id"], keep="last")\n\n# Type casting\ndf["amount"] = df["amount"].astype(float)\ndf["date"] = pd.to_datetime(df["date"])\n\n# Rename & reorder\ndf = df.rename(columns={"old_name": "new_name"})\ndf = df[["id", "name", "amount", "date"]]  # reorder` },
+            { title: "GroupBy & Aggregation", code: `# Basic groupby\nresult = df.groupby("category").agg(\n    total_revenue=("amount", "sum"),\n    order_count=("order_id", "count"),\n    avg_amount=("amount", "mean")\n).reset_index()\n\n# Multiple aggregations\nresult = df.groupby(["year", "month"]).agg({\n    "amount": ["sum", "mean", "max"],\n    "order_id": "nunique"\n})` },
+            { title: "Merge / Join", code: `# Inner join (default)\nmerged = orders.merge(customers, on="customer_id")\n\n# Left join\nmerged = orders.merge(customers, on="customer_id", how="left")\n\n# Join on different column names\nmerged = orders.merge(\n    products,\n    left_on="product_id",\n    right_on="id",\n    how="left",\n    suffixes=("_order", "_product")\n)` },
+            { title: "Apply & Vectorized ops", code: `# Vectorized (fast) — prefer this\ndf["total"] = df["price"] * df["quantity"]\ndf["status"] = df["amount"].apply(lambda x: "high" if x > 1000 else "low")\n\n# np.where for conditional columns (fastest)\nimport numpy as np\ndf["tier"] = np.where(df["amount"] > 1000, "premium", "standard")\n\n# .apply() on rows (slower — avoid for large data)\ndf["full_name"] = df.apply(lambda r: f'{r["first"]} {r["last"]}', axis=1)`, notes: "Always prefer vectorized operations over .apply()" },
+            { title: "Quick data profiling", code: `df.shape           # (rows, cols)\ndf.dtypes          # column types\ndf.describe()      # statistics\ndf.isnull().sum()  # null count per column\ndf.nunique()       # unique values per column\ndf.value_counts("status")  # frequency distribution\ndf.memory_usage(deep=True).sum() / 1e6  # MB used` }
+        ]
     }
 ];
 

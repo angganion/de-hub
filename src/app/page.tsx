@@ -20,7 +20,7 @@ export default function Home() {
 
       {/* Footer / Call to Action */}
       <footer className="mt-12 sm:mt-20 text-center text-slate-600 text-xs sm:text-sm font-mono py-6 sm:py-10 border-t border-slate-800/50">
-        <p>© 2024 Data Engineering Learning Hub</p>
+        <p>© 2026 Data Engineering Learning Hub</p>
       </footer>
     </main>
   );

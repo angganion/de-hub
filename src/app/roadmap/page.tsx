@@ -12,7 +12,7 @@ export default function RoadmapPage() {
         <div className="container mx-auto px-4 py-12">
             <SectionHeader
                 title="Learning Roadmap"
-                subtitle="A step-by-step guide to becoming a professional Data Engineer in 2024."
+                subtitle="A step-by-step guide to becoming a professional Data Engineer in 2026."
                 gradient="from-purple-400 to-pink-600"
             />
 

@@ -654,5 +654,193 @@ module "eks" {
             { term: "CDC (Change Data Capture)", explanation: "Membaca perubahan dari database WAL (Write-Ahead Log). Lebih efisien dari cursor-based karena menangkap INSERT, UPDATE, DELETE." },
             { term: "Airbyte Protocol", explanation: "Format standar komunikasi source-destination: AirbyteMessage (RECORD, STATE, LOG). Semua connectors implement protocol ini." }
         ]
+    },
+    {
+        id: "dagster",
+        name: "Dagster",
+        tagline: "The Cloud-Native Orchestrator for the Whole Development Lifecycle",
+        description: "Dagster is a modern data orchestrator built for productivity. Unlike Airflow's task-centric model, Dagster is asset-centric — you define what data assets exist and how they depend on each other, and Dagster figures out the execution plan. Dagster introduces software-defined assets, integrated testing, a type system, and first-class support for the development lifecycle (local dev → CI → production). Created by Elementl, it's the fastest-growing Airflow alternative in 2026.",
+        category: "Orchestration",
+        slug: "dagster",
+        icon: "Layers",
+        color: "violet-500",
+        website: "https://dagster.io/",
+        features: [
+            "Software-Defined Assets (SDA) — asset-centric paradigm",
+            "Integrated local dev + testing + production",
+            "Built-in IO Managers for multi-storage support",
+            "Type system and runtime type checking",
+            "Partitioned assets with backfill support",
+            "Dagster+ (Cloud) for managed deployment",
+            "Declarative scheduling (freshness policies)",
+            "Native dbt, Spark, Airbyte integrations"
+        ],
+        useCases: [
+            "Asset-centric Data Pipelines",
+            "dbt + Ingestion Orchestration",
+            "ML Pipeline Orchestration",
+            "Data Quality-Aware Workflows",
+            "Multi-environment Development",
+            "Event-Driven Data Pipelines"
+        ],
+        pros: ["Asset-centric is more intuitive", "Best-in-class local development", "Type safety catches errors early", "Modern UI with asset lineage", "Built-in testing framework"],
+        cons: ["Smaller community than Airflow", "Learning curve for asset paradigm", "Fewer providers/integrations", "Dagster+ pricing can be high"],
+        codeSnippet: `from dagster import asset, Definitions, MaterializeResult\\nfrom dagster_dbt import dbt_assets, DbtCliResource\\n\\n@asset(\\n    group_name="ingestion",\\n    description="Raw orders from production PostgreSQL"\\n)\\ndef raw_orders(context):\\n    df = read_from_postgres("orders")\\n    write_to_s3(df, "raw/orders/")\\n    return MaterializeResult(metadata={"row_count": len(df)})\\n\\n@asset(deps=[raw_orders], group_name="transformation")\\ndef clean_orders(context):\\n    df = read_from_s3("raw/orders/")\\n    cleaned = df.dropna().drop_duplicates()\\n    write_to_s3(cleaned, "clean/orders/")\\n    return MaterializeResult(metadata={"row_count": len(cleaned)})\\n\\ndefs = Definitions(assets=[raw_orders, clean_orders])`,
+        alternatives: ["Apache Airflow", "Prefect", "Mage"],
+        learningResources: [
+            { title: "Dagster Docs", url: "https://docs.dagster.io/" },
+            { title: "Dagster University", url: "https://courses.dagster.io/" },
+            { title: "SDA Tutorial", url: "https://docs.dagster.io/tutorial" }
+        ],
+        architecture: "Dagster terdiri dari: (1) Dagster Webserver/UI — menampilkan asset graph, run history, (2) Dagster Daemon — scheduler dan sensor, (3) Code Location — user code di-load secara isolated, (4) Run Coordinator — mengelola eksekusi run. Asset-centric: user mendefinisikan Software-Defined Assets (SDA) dengan dependency graph. Dagster membangun execution plan dari asset dependencies. IO Managers mengelola read/write ke storage (S3, Snowflake, dll) secara deklaratif.",
+        keyCommands: [
+            { command: "dagster dev", description: "Start local development server (UI + daemon)" },
+            { command: "dagster asset materialize --select raw_orders", description: "Materialize specific asset" },
+            { command: "dagster job backfill --partition-set daily", description: "Backfill partitioned assets" },
+            { command: "dagster-cloud ci init", description: "Initialize Dagster Cloud CI" }
+        ],
+        interviewQuestions: [
+            { question: "Apa perbedaan Dagster vs Airflow?", answer: "Airflow: task-centric (mendefinisikan urutan task). Dagster: asset-centric (mendefinisikan data assets dan dependencies). Dagster memiliki type system, built-in testing, dan local dev yang superior. Airflow memiliki komunitas lebih besar dan lebih banyak providers. Dagster cocok untuk tim yang menghargai software engineering practices." },
+            { question: "Apa itu Software-Defined Asset?", answer: "SDA adalah deklarasi kode bahwa sebuah data asset ADA, bagaimana cara membuatnya (computation), dan apa dependency-nya. Ini berbeda dari task yang hanya 'sesuatu yang dijalankan'. SDA memungkinkan lineage, freshness monitoring, dan materialization history secara native." }
+        ],
+        realWorldExample: "Startup fintech menggunakan Dagster untuk orchestrate: (1) @asset raw_transactions membaca dari PostgreSQL CDC, (2) @asset clean_transactions membersihkan dan deduplikasi, (3) @dbt_assets menjalankan 50+ dbt models, (4) @asset ml_features menghitung feature store. Semua terlihat di asset graph UI. Freshness policy auto-materialize saat data stale.",
+        bestPractices: [
+            "Gunakan Software-Defined Assets bukan ops/graphs (legacy)",
+            "Definisikan IO Managers untuk setiap storage backend",
+            "Gunakan Partitions untuk time-series data",
+            "Test assets secara lokal dengan dagster dev sebelum deploy",
+            "Gunakan Resources untuk dependency injection (database connections, API clients)",
+            "Leverage freshness policies daripada cron schedules"
+        ],
+        keyConcepts: [
+            { term: "Software-Defined Asset", explanation: "Deklarasi data asset + computation + dependencies. Foundation dari Dagster's asset-centric paradigm." },
+            { term: "IO Manager", explanation: "Abstraksi untuk read/write data. asset return value → IO Manager menyimpan ke S3/Snowflake/dll." },
+            { term: "Partition", explanation: "Membagi asset menjadi logical slices (date, region). Memungkinkan incremental materialization dan backfill." },
+            { term: "Resource", explanation: "Dependency injection untuk external services. Database connections, API clients, config — centralized dan testable." }
+        ]
+    },
+    {
+        id: "duckdb",
+        name: "DuckDB",
+        tagline: "The SQLite for Analytics — In-Process OLAP Database",
+        description: "DuckDB is an in-process SQL OLAP database management system. Think 'SQLite for analytics' — it runs inside your application (Python, R, Node.js) with zero external dependencies. DuckDB is incredibly fast for analytical queries on local data (Parquet, CSV, JSON) and has become the go-to tool for local data exploration, prototyping pipelines, and even powering embedded analytics in 2026.",
+        category: "Processing",
+        slug: "duckdb",
+        icon: "Zap",
+        color: "yellow-500",
+        website: "https://duckdb.org/",
+        features: [
+            "In-process — no server, zero config",
+            "Columnar storage with vectorized execution",
+            "Direct query on Parquet, CSV, JSON, S3",
+            "Full SQL support (window functions, CTEs, etc.)",
+            "Python, R, Node.js, Rust, Go, Java bindings",
+            "Parallel query execution",
+            "Iceberg & Delta Lake integration",
+            "MotherDuck for cloud deployment"
+        ],
+        useCases: [
+            "Local Data Exploration & Prototyping",
+            "Querying Parquet files on S3 directly",
+            "Embedded Analytics in Applications",
+            "CI/CD Data Testing",
+            "Replacing Pandas for large DataFrames",
+            "Edge/IoT Analytics"
+        ],
+        pros: ["Zero dependencies — pip install duckdb", "Blazing fast for analytics", "Direct Parquet/S3 queries", "Familiar SQL interface", "Tiny memory footprint"],
+        cons: ["Not designed for concurrent writes", "Single-node only (not distributed)", "Not a replacement for a data warehouse", "Young ecosystem vs Postgres"],
+        codeSnippet: `import duckdb\\n\\n# Query Parquet files directly — no loading needed\\nresult = duckdb.sql(\"\"\"\\n    SELECT category, DATE_TRUNC('month', order_date) AS month,\\n           SUM(amount) AS revenue, COUNT(*) AS orders\\n    FROM 's3://bucket/orders/*.parquet'\\n    WHERE order_date >= '2025-01-01'\\n    GROUP BY 1, 2\\n    ORDER BY revenue DESC\\n\"\"\").df()  # Returns Pandas DataFrame\\n\\n# Query from Pandas DataFrame\\nimport pandas as pd\\ndf = pd.read_csv(\"large_file.csv\")\\nduckdb.sql(\"SELECT * FROM df WHERE amount > 100\").show()`,
+        alternatives: ["SQLite", "Polars", "Pandas", "Trino"],
+        learningResources: [
+            { title: "DuckDB Documentation", url: "https://duckdb.org/docs/" },
+            { title: "MotherDuck", url: "https://motherduck.com/" },
+            { title: "DuckDB Blog", url: "https://duckdb.org/news/" }
+        ],
+        architecture: "DuckDB runs entirely in-process — no separate server. It uses columnar storage with vectorized execution (processing data in batches/vectors rather than row-by-row). The query optimizer supports predicate pushdown, filter pushdown into Parquet files, and parallel execution across CPU cores. Storage can be in-memory or persistent (.duckdb file). DuckDB's httpfs extension enables direct S3/GCS queries without downloading files.",
+        keyCommands: [
+            { command: "duckdb.sql(\"SELECT * FROM 'file.parquet'\")", description: "Query Parquet file directly" },
+            { command: "duckdb.sql(\"SELECT * FROM read_csv_auto('file.csv')\")", description: "Auto-detect CSV schema and query" },
+            { command: "duckdb.sql(\"COPY t TO 'output.parquet'\")", description: "Export results to Parquet" },
+            { command: "duckdb.sql(\"INSTALL httpfs; LOAD httpfs\")", description: "Enable S3/HTTP file access" }
+        ],
+        interviewQuestions: [
+            { question: "Kapan gunakan DuckDB vs Spark?", answer: "DuckDB: single-node, data muat di laptop (hingga ~100GB+), zero setup, cocok untuk prototyping dan local analytics. Spark: distributed processing untuk TB/PB scale, butuh cluster. Rule of thumb: jika data muat di satu mesin, DuckDB ~10-100x lebih cepat setup dan sering lebih cepat query." },
+            { question: "Apa keuntungan DuckDB dibanding Pandas?", answer: "DuckDB: SQL interface (lebih familiar bagi banyak orang), vectorized execution (jauh lebih cepat untuk analytics), lazy evaluation, langsung query Parquet tanpa load. Pandas: lebih mature ecosystem, lebih baik untuk row-wise operations, lebih banyak library integration." }
+        ],
+        realWorldExample: "Data team prototyping pipeline: analyst menggunakan DuckDB di Jupyter notebook untuk query 50GB Parquet files di S3 langsung — tanpa Spark cluster. Query berjalan dalam detik. Setelah logic benar, mereka port ke dbt + Snowflake untuk production. DuckDB juga digunakan di CI/CD pipeline: dbt tests jalan di DuckDB alih-alih Snowflake, menghemat $500/bulan warehouse credits.",
+        bestPractices: [
+            "Gunakan DuckDB untuk prototyping sebelum deploy ke Spark/warehouse",
+            "Query Parquet di S3 langsung — jangan download dulu",
+            "Install extensions (httpfs, spatial, iceberg) sesuai kebutuhan",
+            "Gunakan persistent mode (.duckdb file) untuk dataset yang sering diquery",
+            "Leverage DuckDB di CI/CD untuk testing SQL transforms"
+        ],
+        keyConcepts: [
+            { term: "In-Process Database", explanation: "Database berjalan di dalam proses aplikasi (Python, Node.js). Tidak ada server terpisah. Mirip SQLite tapi untuk analytics." },
+            { term: "Vectorized Execution", explanation: "Memproses data dalam batch/vector (1024+ rows sekaligus) alih-alih row-by-row. Memanfaatkan CPU cache dan SIMD instructions." },
+            { term: "Extension System", explanation: "DuckDB modular via extensions: httpfs (S3), spatial (GIS), iceberg (table format), parquet, json. Install dan load sesuai kebutuhan." }
+        ]
+    },
+    {
+        id: "polars",
+        name: "Polars",
+        tagline: "Lightning-Fast DataFrame Library Written in Rust",
+        description: "Polars is a blazingly fast DataFrame library implemented in Rust and available in Python, Node.js, and Rust. It's designed as a modern replacement for Pandas with dramatically better performance on large datasets. Polars uses Apache Arrow columnar format natively, supports lazy evaluation with query optimization, and handles out-of-core processing for datasets larger than RAM. By 2026, Polars is the default choice for single-node data processing in many data teams.",
+        category: "Processing",
+        slug: "polars",
+        icon: "Zap",
+        color: "blue-600",
+        website: "https://pola.rs/",
+        features: [
+            "Written in Rust — blazing fast, memory efficient",
+            "Lazy evaluation with query optimization",
+            "Apache Arrow columnar memory format",
+            "Multi-threaded by default",
+            "Out-of-core processing (larger than RAM)",
+            "Streaming/scan mode for huge files",
+            "Expression-based API (composable transforms)",
+            "Direct Parquet, CSV, JSON, S3 support"
+        ],
+        useCases: [
+            "Replacing Pandas for Large Datasets",
+            "Single-node ETL Processing",
+            "Data Exploration & Analysis",
+            "Feature Engineering for ML",
+            "Embedded Data Processing",
+            "Prototyping Before Spark"
+        ],
+        pros: ["10-100x faster than Pandas", "Low memory usage (Arrow format)", "Lazy API with query optimization", "Expressive and consistent API", "No GIL issues — true parallelism"],
+        cons: ["Younger ecosystem (fewer integrations)", "API differs from Pandas (learning curve)", "Not distributed (single-node)", "Some ML libraries expect Pandas"],
+        codeSnippet: `import polars as pl\\n\\n# Lazy evaluation — optimized before execution\\nresult = (\\n    pl.scan_parquet("s3://bucket/orders/*.parquet")\\n    .filter(pl.col("order_date") >= "2025-01-01")\\n    .with_columns(\\n        (pl.col("amount") * pl.col("quantity")).alias("total"),\\n        pl.col("order_date").dt.month().alias("month")\\n    )\\n    .group_by("category", "month")\\n    .agg(\\n        pl.col("total").sum().alias("revenue"),\\n        pl.col("order_id").n_unique().alias("unique_orders")\\n    )\\n    .sort("revenue", descending=True)\\n    .collect()  # Execute the optimized plan\\n)\\nprint(result)`,
+        alternatives: ["Pandas", "DuckDB", "Dask", "Modin"],
+        learningResources: [
+            { title: "Polars User Guide", url: "https://docs.pola.rs/" },
+            { title: "Polars Cookbook", url: "https://docs.pola.rs/user-guide/" },
+            { title: "Polars GitHub", url: "https://github.com/pola-rs/polars" }
+        ],
+        architecture: "Polars uses Apache Arrow as its in-memory format, enabling zero-copy interoperability with other Arrow-compatible systems. The query engine has two modes: (1) Eager — execute immediately (like Pandas), (2) Lazy — build a logical plan, optimize, then execute. The lazy engine performs predicate pushdown, projection pushdown, and join optimization. Multi-threaded execution via Rayon (Rust thread pool). Streaming mode processes data in chunks for out-of-core workloads.",
+        keyCommands: [
+            { command: "pl.scan_parquet('*.parquet')", description: "Lazy scan Parquet files (no loading until .collect())" },
+            { command: "df.filter(pl.col('x') > 10)", description: "Filter rows with expressions" },
+            { command: "df.group_by('cat').agg(pl.col('val').sum())", description: "Group-by aggregation" },
+            { command: "lazy_df.explain()", description: "Show optimized query plan (like SQL EXPLAIN)" }
+        ],
+        interviewQuestions: [
+            { question: "Kenapa Polars lebih cepat dari Pandas?", answer: "4 alasan utama: (1) Rust implementation — compiled, no GIL, true multi-threading, (2) Apache Arrow columnar format — cache-friendly, SIMD-optimized, (3) Lazy evaluation — query optimizer eliminates unnecessary work, (4) No copy-on-write overhead — Polars manages memory efficiently." },
+            { question: "Kapan tetap gunakan Pandas?", answer: "Gunakan Pandas jika: (1) Data kecil (<1GB) dan Pandas cukup cepat, (2) Butuh integrasi dengan library ML yang hanya support Pandas (sklearn, etc.), (3) Tim sudah sangat familiar dengan Pandas API, (4) Quick scripting/prototyping. Untuk data >1GB atau production ETL, Polars hampir selalu lebih baik." }
+        ],
+        realWorldExample: "E-commerce analytics team mengganti Pandas pipeline: daily processing 20GB CSV sales data. Pandas: 45 menit, 32GB RAM. Polars (lazy scan): 3 menit, 4GB RAM. Pipeline meliputi: scan_parquet → filter → join product catalog → group by → write output Parquet. Tim menghemat 90% processing time dan bisa run di laptop lokal.",
+        bestPractices: [
+            "Gunakan Lazy API (scan_*) untuk file besar — optimizer sangat efektif",
+            "Prefer expressions (pl.col) daripada apply/map — 10-100x lebih cepat",
+            "Gunakan pl.Expr untuk reusable transforms",
+            "Konversi ke Pandas hanya di akhir jika perlu (df.to_pandas())",
+            "Manfaatkan streaming mode untuk data yang tidak muat di RAM"
+        ],
+        keyConcepts: [
+            { term: "Lazy vs Eager", explanation: "Lazy: build plan, optimize, execute saat .collect(). Eager: execute immediately. Lazy jauh lebih efisien untuk complex pipelines." },
+            { term: "Expression", explanation: "Composable transform: pl.col('x') * 2 + pl.col('y'). Lebih expressive dan jauh lebih cepat dari .apply()." },
+            { term: "Apache Arrow", explanation: "In-memory columnar format yang digunakan Polars. Enables zero-copy sharing dengan DuckDB, Spark, dan tools Arrow-compatible lainnya." }
+        ]
     }
 ];
