@@ -41,7 +41,7 @@ export default function GlossaryPage() {
                         placeholder="Search terminology (e.g., ACID, CDC, Parquet, Sharding)..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full bg-slate-900/50 border border-slate-700 rounded-2xl py-4 pl-12 pr-4 text-slate-100 focus:outline-none focus:border-amber-500 transition-all shadow-xl"
+                        className="w-full bg-slate-900/50 border border-slate-700 rounded-2xl py-4 pl-12 pr-4 text-slate-100 focus:outline-none focus:border-slate-500 transition-all shadow-xl"
                     />
                 </div>
 
@@ -83,8 +83,8 @@ export default function GlossaryPage() {
                                 <GlassPanel className="p-6 border-slate-800 hover:bg-slate-800/20 group">
                                     <div className="flex flex-col md:flex-row md:items-start gap-4">
                                         <div className="md:w-1/3 flex items-center gap-2">
-                                            <div className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-                                            <h3 className="text-lg font-bold text-slate-100 group-hover:text-amber-400 transition-colors">
+                                            <div className="w-1.5 h-1.5 rounded-full bg-slate-500" />
+                                            <h3 className="text-lg font-bold text-slate-100 group-hover:text-white transition-colors">
                                                 {item.term}
                                             </h3>
                                         </div>
@@ -97,7 +97,7 @@ export default function GlossaryPage() {
                                             </p>
                                             {item.example && (
                                                 <div className="mt-3 flex items-start gap-2 text-xs text-slate-500 italic bg-slate-900/50 p-3 rounded-lg border border-slate-800/50">
-                                                    <Info className="w-3 h-3 mt-0.5 flex-shrink-0 text-amber-500/50" />
+                                                    <Info className="w-3 h-3 mt-0.5 flex-shrink-0 text-slate-500" />
                                                     <p>Example: {item.example}</p>
                                                 </div>
                                             )}

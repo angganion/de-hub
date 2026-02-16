@@ -18,14 +18,14 @@ export default function RoadmapPage() {
 
             <div className="max-w-4xl mx-auto relative">
                 {/* Vertical Line */}
-                <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-purple-500/50 via-pink-500/50 to-transparent -translate-x-1/2 z-0 hidden md:block" />
+                <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-slate-600 via-slate-700 to-transparent -translate-x-1/2 z-0 hidden md:block" />
 
                 <div className="space-y-24">
                     {ROADMAP.map((phase, phaseIdx) => (
                         <div key={phaseIdx} className="relative z-10">
                             {/* Phase Header */}
                             <div className="flex flex-col md:items-center mb-8">
-                                <div className="bg-slate-900 border border-pink-500/50 text-pink-300 text-[10px] font-bold px-4 py-1 rounded-full mb-4 shadow-lg shadow-pink-500/10">
+                                <div className="bg-slate-800 border border-slate-600 text-slate-300 text-[10px] font-bold px-4 py-1 rounded-full mb-4">
                                     PHASE {phaseIdx + 1}
                                 </div>
                                 <h3 className="text-2xl font-bold text-slate-100 mb-2">{phase.title}</h3>
@@ -42,9 +42,9 @@ export default function RoadmapPage() {
                                         viewport={{ once: true }}
                                         transition={{ duration: 0.5, delay: skillIdx * 0.1 }}
                                     >
-                                        <GlassPanel className="h-full border-l-4 border-l-slate-700 hover:border-l-pink-500 group">
+                                        <GlassPanel className="h-full border-l-4 border-l-slate-700 hover:border-l-slate-400 group">
                                             <div className="flex justify-between items-start mb-4">
-                                                <h4 className="text-lg font-bold text-slate-100 group-hover:text-pink-400 transition-colors">
+                                                <h4 className="text-lg font-bold text-slate-100 group-hover:text-white transition-colors">
                                                     {skill.name}
                                                 </h4>
                                                 <span className={cn(
@@ -66,7 +66,7 @@ export default function RoadmapPage() {
                                                     {skill.estimatedTime}
                                                 </div>
                                                 {skill.resources.length > 0 && (
-                                                    <div className="flex items-center gap-1 text-pink-400/80">
+                                                    <div className="flex items-center gap-1 text-slate-400">
                                                         <Award className="w-3 h-3" />
                                                         {skill.resources.length} resources
                                                     </div>
@@ -103,7 +103,7 @@ export default function RoadmapPage() {
                     <p className="text-sm text-slate-400 mb-6 font-mono">
                         Consistency is key. Pick one skill and spend 30 minutes a day on it.
                     </p>
-                    <button className="px-8 py-3 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg text-sm font-bold text-white hover:opacity-90 transition-opacity">
+                    <button className="px-8 py-3 bg-slate-700 rounded-lg text-sm font-bold text-slate-100 hover:bg-slate-600 transition-all">
                         Download Roadmap PDF
                     </button>
                 </div>

@@ -49,7 +49,7 @@ export default function ToolsPage() {
                         className={cn(
                             "px-4 py-2 rounded-full text-xs font-bold transition-all border",
                             activeCategory === "All"
-                                ? "bg-cyan-500 border-cyan-400 text-white shadow-[0_0_15px_rgba(6,182,212,0.4)]"
+                                ? "bg-slate-700 border-slate-600 text-white"
                                 : "bg-slate-900/50 border-slate-700 text-slate-400 hover:border-slate-500"
                         )}
                     >
@@ -62,7 +62,7 @@ export default function ToolsPage() {
                             className={cn(
                                 "px-4 py-2 rounded-full text-xs font-bold transition-all border",
                                 activeCategory === cat
-                                    ? "bg-cyan-500 border-cyan-400 text-white shadow-[0_0_15px_rgba(6,182,212,0.4)]"
+                                    ? "bg-slate-700 border-slate-600 text-white"
                                     : "bg-slate-900/50 border-slate-700 text-slate-400 hover:border-slate-500"
                             )}
                         >
@@ -78,7 +78,7 @@ export default function ToolsPage() {
                         placeholder="Search tools..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full bg-slate-900/50 border border-slate-700 rounded-full py-2 pl-10 pr-4 text-sm focus:outline-none focus:border-cyan-500 text-slate-200 transition-all"
+                        className="w-full bg-slate-900/50 border border-slate-700 rounded-full py-2 pl-10 pr-4 text-sm focus:outline-none focus:border-slate-500 text-slate-200 transition-all"
                     />
                 </div>
             </div>

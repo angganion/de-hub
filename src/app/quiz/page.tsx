@@ -241,9 +241,9 @@ export default function QuizPage() {
             <div className="container mx-auto px-4 py-12">
                 <div className="max-w-2xl mx-auto text-center">
                     <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>
-                        <Trophy className={cn("w-20 h-20 mx-auto mb-6", percentage >= 80 ? "text-amber-400" : percentage >= 60 ? "text-cyan-400" : "text-slate-400")} />
+                        <Trophy className={cn("w-20 h-20 mx-auto mb-6", percentage >= 80 ? "text-amber-400" : percentage >= 60 ? "text-slate-300" : "text-slate-500")} />
                         <h1 className="text-4xl font-bold text-slate-100 mb-2">Quiz Complete!</h1>
-                        <p className="text-6xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent my-6">
+                        <p className="text-6xl font-bold text-slate-100 my-6">
                             {score} / {total}
                         </p>
                         <p className="text-slate-400 mb-2">{percentage}% correct</p>
@@ -255,7 +255,7 @@ export default function QuizPage() {
                         </p>
                         <button
                             onClick={handleReset}
-                            className="px-6 py-3 bg-cyan-500/20 border border-cyan-500/30 text-cyan-400 rounded-xl font-bold text-sm hover:bg-cyan-500/30 transition-all flex items-center gap-2 mx-auto"
+                            className="px-6 py-3 bg-slate-700 border border-slate-600 text-slate-200 rounded-xl font-bold text-sm hover:bg-slate-600 transition-all flex items-center gap-2 mx-auto"
                         >
                             <RotateCcw className="w-4 h-4" /> Try Again
                         </button>
@@ -281,7 +281,7 @@ export default function QuizPage() {
                 </div>
                 <div className="w-full h-1.5 bg-slate-800 rounded-full mb-8 overflow-hidden">
                     <motion.div
-                        className="h-full bg-gradient-to-r from-pink-500 to-rose-500 rounded-full"
+                        className="h-full bg-slate-500 rounded-full"
                         animate={{ width: `${((currentIndex + 1) / total) * 100}%` }}
                         transition={{ duration: 0.3 }}
                     />
@@ -297,7 +297,7 @@ export default function QuizPage() {
                     >
                         <GlassPanel className="p-8 border-slate-800">
                             {/* Topic tag */}
-                            <span className="text-[10px] font-mono text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded border border-rose-500/20 mb-4 inline-block">
+                            <span className="text-[10px] font-mono text-slate-400 bg-slate-800 px-2 py-0.5 rounded border border-slate-700 mb-4 inline-block">
                                 {question.topic.toUpperCase()}
                             </span>
 
@@ -360,7 +360,7 @@ export default function QuizPage() {
                                         className="overflow-hidden"
                                     >
                                         <div className="bg-slate-900/80 rounded-xl p-5 border border-slate-800 mb-4">
-                                            <h4 className="text-xs font-bold text-cyan-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                                            <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider mb-2 flex items-center gap-1.5">
                                                 <BookOpen className="w-3.5 h-3.5" />
                                                 Explanation
                                             </h4>
@@ -370,7 +370,7 @@ export default function QuizPage() {
 
                                         <button
                                             onClick={handleNext}
-                                            className="w-full py-3 bg-cyan-500/20 border border-cyan-500/30 text-cyan-400 rounded-xl font-bold text-sm hover:bg-cyan-500/30 transition-all flex items-center justify-center gap-2"
+                                            className="w-full py-3 bg-slate-700 border border-slate-600 text-slate-200 rounded-xl font-bold text-sm hover:bg-slate-600 transition-all flex items-center justify-center gap-2"
                                         >
                                             {currentIndex < total - 1 ? (
                                                 <>Next Question <ArrowRight className="w-4 h-4" /></>

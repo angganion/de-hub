@@ -32,7 +32,7 @@ export default function ComparePage() {
                         placeholder="Search comparisons (e.g., Kafka, Batch, Lakehouse)..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full bg-slate-900/50 border border-slate-700 rounded-2xl py-4 pl-12 pr-4 text-slate-100 focus:outline-none focus:border-emerald-500 transition-all shadow-xl"
+                        className="w-full bg-slate-900/50 border border-slate-700 rounded-2xl py-4 pl-12 pr-4 text-slate-100 focus:outline-none focus:border-slate-500 transition-all shadow-xl"
                     />
                 </div>
             </div>

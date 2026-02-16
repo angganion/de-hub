@@ -24,7 +24,7 @@ interface Trend {
 
 const STATUS_CONFIG: Record<TrendStatus, { color: string; bg: string; label: string }> = {
     Adopt: { color: "text-emerald-500", bg: "bg-emerald-950/30 border-emerald-900/50", label: "Ready for production" },
-    Trial: { color: "text-cyan-500", bg: "bg-cyan-950/30 border-cyan-900/50", label: "Worth experimenting" },
+    Trial: { color: "text-slate-300", bg: "bg-slate-900/40 border-slate-700/50", label: "Worth experimenting" },
     Assess: { color: "text-amber-500", bg: "bg-amber-950/30 border-amber-900/50", label: "Evaluate feasibility" },
     Hold: { color: "text-slate-400", bg: "bg-slate-800/50 border-slate-700", label: "Wait for maturity" },
 };
@@ -244,8 +244,8 @@ export default function TrendsPage() {
                                                 <span className="text-[10px] text-slate-500 font-mono">Impact:</span>
                                                 <span className={cn(
                                                     "text-[10px] font-bold",
-                                                    trend.impact === "Very High" ? "text-rose-400" :
-                                                        trend.impact === "High" ? "text-amber-400" : "text-slate-400"
+                                                    trend.impact === "Very High" ? "text-slate-200" :
+                                                        trend.impact === "High" ? "text-slate-300" : "text-slate-500"
                                                 )}>
                                                     {trend.impact}
                                                 </span>
@@ -267,7 +267,7 @@ export default function TrendsPage() {
                                                             href={r.url}
                                                             target="_blank"
                                                             rel="noopener noreferrer"
-                                                            className="text-[10px] text-cyan-400 hover:text-cyan-300 flex items-center gap-1 transition-colors"
+                                                            className="text-[10px] text-slate-400 hover:text-slate-200 flex items-center gap-1 transition-colors"
                                                         >
                                                             <ArrowRight className="w-3 h-3" />
                                                             {r.title}

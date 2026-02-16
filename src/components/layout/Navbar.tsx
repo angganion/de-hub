@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import {
     Database, LayoutGrid, Map, Box, GitCompare, Book,
-    BookOpen, RefreshCw, Code2, TrendingUp, Brain, HelpCircle, Menu, X
+    BookOpen, RefreshCw, Code2, TrendingUp, Brain, Menu, X, Workflow
 } from "lucide-react";
 import { useState } from "react";
 
@@ -30,9 +30,9 @@ export const Navbar = () => {
 
     return (
         <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50 px-4 w-full max-w-6xl">
-            <div className="glass-panel py-2 px-3 md:px-4 flex items-center justify-between shadow-2xl bg-slate-900/60 transition-all hover:bg-slate-900/80">
+            <div className="glass-panel py-2 px-3 md:px-4 flex items-center justify-between shadow-2xl bg-[#0d1525]/80 transition-all hover:bg-[#0d1525]/90">
                 <div className="flex items-center gap-2 mr-3">
-                    <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-lg bg-[#4f8fff] flex items-center justify-center">
                         <Database className="text-white w-5 h-5" />
                     </div>
                     <span className="font-bold hidden sm:inline-block text-slate-100 text-sm">DE Hub</span>
@@ -56,7 +56,7 @@ export const Navbar = () => {
                                 href={item.href}
                                 className={cn(
                                     "relative px-2 lg:px-2.5 py-1.5 text-[11px] lg:text-xs font-medium transition-colors rounded-lg flex items-center gap-1",
-                                    isActive ? "text-cyan-400" : "text-slate-400 hover:text-slate-100 hover:bg-slate-800/50"
+                                    isActive ? "text-white" : "text-slate-500 hover:text-slate-200 hover:bg-slate-800/50"
                                 )}
                             >
                                 <item.icon className="w-3.5 h-3.5" />
@@ -64,7 +64,7 @@ export const Navbar = () => {
                                 {isActive && (
                                     <motion.div
                                         layoutId="nav-active"
-                                        className="absolute inset-0 bg-cyan-400/10 rounded-lg -z-10"
+                                        className="absolute inset-0 bg-slate-700/40 rounded-lg -z-10"
                                         transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
                                     />
                                 )}
@@ -79,7 +79,7 @@ export const Navbar = () => {
                 <motion.div
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="md:hidden mt-2 glass-panel bg-slate-900/90 p-3 shadow-2xl"
+                    className="md:hidden mt-2 glass-panel bg-[#0d1525]/95 p-3 shadow-2xl"
                 >
                     <div className="grid grid-cols-3 gap-2">
                         {NAV_ITEMS.map((item) => {
@@ -91,7 +91,7 @@ export const Navbar = () => {
                                     onClick={() => setIsOpen(false)}
                                     className={cn(
                                         "flex flex-col items-center gap-1 p-2 rounded-lg text-[10px] font-medium transition-colors",
-                                        isActive ? "text-cyan-400 bg-cyan-400/10" : "text-slate-400 hover:text-slate-100 hover:bg-slate-800/50"
+                                        isActive ? "text-white bg-slate-700/40" : "text-slate-500 hover:text-slate-200 hover:bg-slate-800/50"
                                     )}
                                 >
                                     <item.icon className="w-4 h-4" />

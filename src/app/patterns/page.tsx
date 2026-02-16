@@ -31,7 +31,7 @@ export default function PatternsPage() {
             <SectionHeader
                 title="Architecture Patterns"
                 subtitle="Standard architectural blueprints for building modern, scalable, and resilient data systems."
-                gradient="from-blue-400 to-cyan-500"
+                gradient="from-slate-400 to-blue-500"
             />
 
             <div className="grid grid-cols-1 gap-12 max-w-5xl mx-auto">
@@ -49,8 +49,8 @@ export default function PatternsPage() {
                             <GlassPanel className="p-0 overflow-hidden border-slate-800">
                                 <div className="grid grid-cols-1 lg:grid-cols-12">
                                     <div className="lg:col-span-4 bg-slate-900/50 p-8 flex flex-col items-center justify-center text-center border-b lg:border-b-0 lg:border-r border-slate-800">
-                                        <div className="p-4 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 mb-4">
-                                            <Icon className="w-12 h-12 text-cyan-400" />
+                                        <div className="p-4 rounded-2xl bg-slate-800 border border-slate-700 mb-4">
+                                            <Icon className="w-12 h-12 text-slate-400" />
                                         </div>
                                         <h3 className="text-2xl font-bold text-slate-100 mb-2">{pattern.title}</h3>
                                         <p className="text-xs text-slate-500 font-mono italic">
@@ -93,7 +93,7 @@ export default function PatternsPage() {
                                         </div>
 
                                         <div className="bg-slate-900/80 rounded-xl p-4 border border-slate-800 mb-4">
-                                            <h4 className="text-xs font-bold text-cyan-400 mb-2 uppercase tracking-wider">Best use case:</h4>
+                                            <h4 className="text-xs font-bold text-slate-300 mb-2 uppercase tracking-wider">Best use case:</h4>
                                             <p className="text-xs text-slate-400 italic">&quot;{pattern.whenToUse}&quot;</p>
                                         </div>
 
@@ -101,7 +101,7 @@ export default function PatternsPage() {
                                         {pattern.diagram && (
                                             <button
                                                 onClick={() => setExpandedDiagram(isExpanded ? null : pattern.id)}
-                                                className="flex items-center gap-2 text-xs font-bold text-cyan-400 hover:text-cyan-300 transition-colors"
+                                                className="flex items-center gap-2 text-xs font-bold text-slate-400 hover:text-slate-200 transition-colors"
                                             >
                                                 <ChevronDown className={cn("w-4 h-4 transition-transform", isExpanded && "rotate-180")} />
                                                 {isExpanded ? "Hide" : "Show"} Architecture Diagram

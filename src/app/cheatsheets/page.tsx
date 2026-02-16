@@ -26,7 +26,7 @@ const CHEATSHEETS: CheatSheet[] = [
         id: "sql-window",
         title: "SQL Window Functions",
         technology: "SQL",
-        color: "from-blue-500 to-cyan-500",
+        color: "from-blue-500 to-blue-400",
         items: [
             { title: "ROW_NUMBER — Unique row ranking", code: `SELECT *, ROW_NUMBER() OVER (PARTITION BY dept ORDER BY salary DESC) AS rn\nFROM employees;`, notes: "Always unique — no ties" },
             { title: "RANK & DENSE_RANK — Ranking with ties", code: `-- RANK: 1, 2, 2, 4 (skips)\n-- DENSE_RANK: 1, 2, 2, 3 (no skip)\nSELECT name, salary,\n  RANK() OVER (ORDER BY salary DESC) AS rank,\n  DENSE_RANK() OVER (ORDER BY salary DESC) AS dense_rank\nFROM employees;` },
@@ -139,7 +139,7 @@ export default function CheatsheetsPage() {
                             className={cn(
                                 "px-4 py-2 rounded-xl text-xs font-bold transition-all border",
                                 activeSheet === sheet.id
-                                    ? "bg-indigo-500/20 border-indigo-500/50 text-indigo-400 shadow-[0_0_12px_rgba(99,102,241,0.2)]"
+                                    ? "bg-slate-800 border-slate-600 text-slate-200"
                                     : "bg-slate-900/50 border-slate-700 text-slate-500 hover:border-slate-500 hover:text-slate-300"
                             )}
                         >
@@ -156,7 +156,7 @@ export default function CheatsheetsPage() {
                         placeholder={`Search in ${currentSheet.title}...`}
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full bg-slate-900/50 border border-slate-700 rounded-xl py-3 pl-10 pr-4 text-sm text-slate-100 focus:outline-none focus:border-indigo-500 transition-all"
+                        className="w-full bg-slate-900/50 border border-slate-700 rounded-xl py-3 pl-10 pr-4 text-sm text-slate-100 focus:outline-none focus:border-slate-500 transition-all"
                     />
                 </div>
             </div>
@@ -180,7 +180,7 @@ export default function CheatsheetsPage() {
                                         <h3 className="text-sm font-bold text-slate-200">{item.title}</h3>
                                         <button
                                             onClick={() => handleCopy(item.code, itemId)}
-                                            className="flex items-center gap-1.5 text-[10px] text-slate-500 hover:text-indigo-400 transition-colors"
+                                            className="flex items-center gap-1.5 text-[10px] text-slate-500 hover:text-slate-300 transition-colors"
                                         >
                                             {copiedId === itemId ? (
                                                 <><Check className="w-3.5 h-3.5 text-emerald-400" /> Copied!</>

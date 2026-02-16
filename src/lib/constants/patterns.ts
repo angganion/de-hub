@@ -18,7 +18,7 @@ export const PATTERNS: ArchitecturePattern[] = [
             "Can become rigid with too many layers"
         ],
         whenToUse: "The standard for modern lakehouse implementations on Databricks, with Iceberg, or any cloud data platform using open table formats.",
-        diagram: "flowchart LR\n    S[\"Sources\\n(APIs, DBs, Files)\"]-->B[\"🥉 Bronze\\n(Raw, As-Is)\"]\n    B-->Si[\"🥈 Silver\\n(Cleaned, Typed)\"]\n    Si-->G[\"🥇 Gold\\n(Aggregated, Business-Ready)\"]\n    G-->C[\"📊 Consumption\\n(BI, ML, APIs)\"]"
+        diagram: "flowchart LR\n    S[\"Sources\\n(APIs, DBs, Files)\"]-->B[\"Bronze\\n(Raw, As-Is)\"]\n    B-->Si[\"Silver\\n(Cleaned, Typed)\"]\n    Si-->G[\"Gold\\n(Aggregated, Business-Ready)\"]\n    G-->C[\"Consumption\\n(BI, ML, APIs)\"]"
     },
     {
         id: "lambda",
@@ -78,7 +78,7 @@ export const PATTERNS: ArchitecturePattern[] = [
             "Not suitable for small organizations"
         ],
         whenToUse: "Large organizations (100+ engineers) where centralized data teams are a bottleneck, and domains have the maturity to own their data products. Requires investment in self-serve data infrastructure.",
-        diagram: "flowchart TD\n    subgraph FG[\"Federated Governance\"]\n        POL[\"Global Policies\\n& Standards\"]\n    end\n    subgraph D1[\"🛒 Orders Domain\"]\n        DP1[\"Orders\\nData Product\"]\n    end\n    subgraph D2[\"💳 Payments Domain\"]\n        DP2[\"Payments\\nData Product\"]\n    end\n    subgraph D3[\"👤 Users Domain\"]\n        DP3[\"Users\\nData Product\"]\n    end\n    subgraph INFRA[\"Self-Serve Data Platform\"]\n        INF[\"Storage | Compute | Catalog\"]\n    end\n    POL-.->D1\n    POL-.->D2\n    POL-.->D3\n    D1-->INF\n    D2-->INF\n    D3-->INF\n    DP1<-->|Data Contract|DP2\n    DP2<-->|Data Contract|DP3"
+        diagram: "flowchart TD\n    subgraph FG[\"Federated Governance\"]\n        POL[\"Global Policies\\n& Standards\"]\n    end\n    subgraph D1[\"Orders Domain\"]\n        DP1[\"Orders\\nData Product\"]\n    end\n    subgraph D2[\"Payments Domain\"]\n        DP2[\"Payments\\nData Product\"]\n    end\n    subgraph D3[\"Users Domain\"]\n        DP3[\"Users\\nData Product\"]\n    end\n    subgraph INFRA[\"Self-Serve Data Platform\"]\n        INF[\"Storage | Compute | Catalog\"]\n    end\n    POL-.->D1\n    POL-.->D2\n    POL-.->D3\n    D1-->INF\n    D2-->INF\n    D3-->INF\n    DP1<-->|Data Contract|DP2\n    DP2<-->|Data Contract|DP3"
     },
     {
         id: "data-fabric",
@@ -99,7 +99,7 @@ export const PATTERNS: ArchitecturePattern[] = [
             "AI recommendations need training data"
         ],
         whenToUse: "Enterprise organizations with data spread across multiple clouds, on-premises systems, and edge locations. Best when manual data management is no longer sustainable.",
-        diagram: "flowchart TD\n    subgraph Sources\n        S1[\"☁️ Cloud\"]\n        S2[\"🏢 On-Prem\"]\n        S3[\"📡 Edge/IoT\"]\n    end\n    subgraph Fabric[\"🧵 Data Fabric Layer\"]\n        MD[\"Active Metadata\"]\n        AI[\"AI/ML Engine\"]\n        GOV[\"Auto-Governance\"]\n        CAT[\"Data Catalog\"]\n    end\n    subgraph Consumers\n        C1[\"Analysts\"]\n        C2[\"Data Scientists\"]\n        C3[\"Applications\"]\n    end\n    S1-->Fabric\n    S2-->Fabric\n    S3-->Fabric\n    Fabric-->C1\n    Fabric-->C2\n    Fabric-->C3\n    MD<-->AI\n    AI<-->GOV"
+        diagram: "flowchart TD\n    subgraph Sources\n        S1[\"Cloud\"]\n        S2[\"On-Prem\"]\n        S3[\"Edge/IoT\"]\n    end\n    subgraph Fabric[\"Data Fabric Layer\"]\n        MD[\"Active Metadata\"]\n        AI[\"AI/ML Engine\"]\n        GOV[\"Auto-Governance\"]\n        CAT[\"Data Catalog\"]\n    end\n    subgraph Consumers\n        C1[\"Analysts\"]\n        C2[\"Data Scientists\"]\n        C3[\"Applications\"]\n    end\n    S1-->Fabric\n    S2-->Fabric\n    S3-->Fabric\n    Fabric-->C1\n    Fabric-->C2\n    Fabric-->C3\n    MD<-->AI\n    AI<-->GOV"
     },
     {
         id: "unified-batch-stream",
@@ -161,7 +161,7 @@ export const PATTERNS: ArchitecturePattern[] = [
             "Schema evolution must be handled carefully"
         ],
         whenToUse: "When your business requires data freshness in seconds-to-minutes rather than hours. The emerging 2026 standard for organizations with real-time analytics, ML serving, and agentic AI needs.",
-        diagram: "flowchart LR\n    subgraph Sources\n        DB[\"CDC (Debezium)\"]\n        API[\"Event APIs\"]\n        IOT[\"IoT Streams\"]\n    end\n    subgraph Streaming[\"Streaming Layer\"]\n        K[\"Kafka\"]\n        F[\"Flink\"]\n    end\n    subgraph Lakehouse[\"Lakehouse (Iceberg/Delta)\"]\n        B[\"🥉 Bronze\"]\n        S[\"🥈 Silver\"]\n        G[\"🥇 Gold\"]\n    end\n    subgraph Serve[\"Query Engines\"]\n        T[\"Trino / Spark SQL\"]\n        BI[\"BI Dashboards\"]\n        AI[\"AI/ML Models\"]\n    end\n    DB-->K\n    API-->K\n    IOT-->K\n    K-->F\n    F-->B\n    B-->S\n    S-->G\n    G-->T\n    T-->BI\n    T-->AI"
+        diagram: "flowchart LR\n    subgraph Sources\n        DB[\"CDC (Debezium)\"]\n        API[\"Event APIs\"]\n        IOT[\"IoT Streams\"]\n    end\n    subgraph Streaming[\"Streaming Layer\"]\n        K[\"Kafka\"]\n        F[\"Flink\"]\n    end\n    subgraph Lakehouse[\"Lakehouse (Iceberg/Delta)\"]\n        B[\"Bronze\"]\n        S[\"Silver\"]\n        G[\"Gold\"]\n    end\n    subgraph Serve[\"Query Engines\"]\n        T[\"Trino / Spark SQL\"]\n        BI[\"BI Dashboards\"]\n        AI[\"AI/ML Models\"]\n    end\n    DB-->K\n    API-->K\n    IOT-->K\n    K-->F\n    F-->B\n    B-->S\n    S-->G\n    G-->T\n    T-->BI\n    T-->AI"
     },
     {
         id: "iot-architecture",
@@ -182,6 +182,6 @@ export const PATTERNS: ArchitecturePattern[] = [
             "Schema heterogeneity across devices"
         ],
         whenToUse: "When building platforms for connected devices, industrial monitoring, smart infrastructure, or any system generating continuous sensor/telemetry data at scale.",
-        diagram: "flowchart TD\n    subgraph Edge[\"Edge Layer\"]\n        D1[\"🌡️ Sensors\"]\n        D2[\"📹 Cameras\"]\n        D3[\"🔧 Machines\"]\n        EP[\"Edge Processing\\n(Filter + Aggregate)\"]\n    end\n    subgraph Cloud[\"Cloud Layer\"]\n        GW[\"IoT Gateway\\n(MQTT/HTTP)\"]\n        K[\"Stream Processing\\n(Kafka + Flink)\"]\n        TS[\"Time-Series DB\\n(InfluxDB/TimescaleDB)\"]\n        DL[\"Data Lake\\n(S3/GCS)\"]\n    end\n    subgraph Analytics\n        RT[\"Real-time\\nDashboard\"]\n        ML[\"Predictive\\nMaintenance ML\"]\n        AL[\"Alerting\"]\n    end\n    D1-->EP\n    D2-->EP\n    D3-->EP\n    EP-->GW\n    GW-->K\n    K-->TS\n    K-->DL\n    TS-->RT\n    DL-->ML\n    K-->AL"
+        diagram: "flowchart TD\n    subgraph Edge[\"Edge Layer\"]\n        D1[\"Sensors\"]\n        D2[\"Cameras\"]\n        D3[\"Machines\"]\n        EP[\"Edge Processing\\n(Filter + Aggregate)\"]\n    end\n    subgraph Cloud[\"Cloud Layer\"]\n        GW[\"IoT Gateway\\n(MQTT/HTTP)\"]\n        K[\"Stream Processing\\n(Kafka + Flink)\"]\n        TS[\"Time-Series DB\\n(InfluxDB/TimescaleDB)\"]\n        DL[\"Data Lake\\n(S3/GCS)\"]\n    end\n    subgraph Analytics\n        RT[\"Real-time\\nDashboard\"]\n        ML[\"Predictive\\nMaintenance ML\"]\n        AL[\"Alerting\"]\n    end\n    D1-->EP\n    D2-->EP\n    D3-->EP\n    EP-->GW\n    GW-->K\n    K-->TS\n    K-->DL\n    TS-->RT\n    DL-->ML\n    K-->AL"
     }
 ];

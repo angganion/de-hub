@@ -28,6 +28,13 @@ export interface Tool {
     codeSnippet?: string;
     alternatives: string[];
     learningResources: { title: string; url: string }[];
+    // Extended fields for richer detail pages
+    architecture?: string; // How the tool works internally
+    keyCommands?: { command: string; description: string }[]; // Important CLI/API commands
+    interviewQuestions?: { question: string; answer: string }[]; // Common interview Q&A
+    realWorldExample?: string; // Practical real-world scenario
+    bestPractices?: string[]; // Dos and Don'ts
+    keyConcepts?: { term: string; explanation: string }[]; // Important terminology
 }
 
 export interface PipelineNode {
@@ -78,4 +85,52 @@ export interface GlossaryTerm {
     definition: string;
     example?: string;
     category: string;
+}
+
+// Pipeline Layer types for the interactive pipeline diagram
+export interface PipelineLayerTool {
+    name: string;
+    description: string;
+    whenToUse: string;
+    slug?: string; // links to /tools/[slug] if available
+}
+
+export interface PipelineLayerConcept {
+    term: string;
+    explanation: string;
+}
+
+export interface PipelineLayer {
+    id: string;
+    title: string;
+    subtitle: string;
+    description: string;
+    icon: string; // Lucide icon name
+    color: string; // Tailwind color token (e.g. "blue")
+    tools: PipelineLayerTool[];
+    concepts: PipelineLayerConcept[];
+    codeSnippet: string;
+    codeLanguage: string;
+    bestPractices: string[];
+}
+
+export interface PipelinePatternStep {
+    label: string;
+    color: string; // Tailwind color token
+    description?: string;
+    technology?: string;
+    icon?: string;
+}
+
+export interface PipelinePattern {
+    id: string;
+    title: string;
+    subtitle: string;
+    description: string;
+    icon: string;
+    color: string;
+    steps: PipelinePatternStep[];
+    codeSnippet: string;
+    codeLanguage: string;
+    tools: string[];
 }

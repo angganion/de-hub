@@ -6,20 +6,17 @@ interface SectionHeaderProps {
     title: string;
     subtitle?: string;
     className?: string;
-    gradient?: string; // e.g., 'from-cyan-400 to-blue-500'
+    gradient?: string;
 }
 
-export const SectionHeader = ({ title, subtitle, className, gradient = "from-cyan-400 to-blue-500" }: SectionHeaderProps) => {
+export const SectionHeader = ({ title, subtitle, className }: SectionHeaderProps) => {
     return (
         <div className={cn("text-center mb-12", className)}>
-            <h2 className={cn(
-                "text-3xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r mb-3 tracking-tight",
-                gradient
-            )}>
+            <h2 className="text-3xl md:text-5xl font-extrabold text-slate-100 mb-3 tracking-tight">
                 {title}
             </h2>
             {subtitle && (
-                <p className="text-slate-400 font-mono text-sm md:text-base max-w-2xl mx-auto">
+                <p className="text-slate-500 text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
                     {subtitle}
                 </p>
             )}

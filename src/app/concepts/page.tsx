@@ -41,7 +41,7 @@ export default function ConceptsPage() {
                         placeholder="Search concepts (e.g., Replication, ACID, Streaming)..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full bg-slate-900/50 border border-slate-700 rounded-2xl py-4 pl-12 pr-4 text-slate-100 focus:outline-none focus:border-violet-500 transition-all shadow-xl"
+                        className="w-full bg-slate-900/50 border border-slate-700 rounded-2xl py-4 pl-12 pr-4 text-slate-100 focus:outline-none focus:border-slate-500 transition-all shadow-xl"
                     />
                 </div>
 
@@ -53,7 +53,7 @@ export default function ConceptsPage() {
                             className={cn(
                                 "px-3 py-1.5 rounded-full text-[10px] font-bold transition-all border",
                                 activeCategory === cat
-                                    ? "bg-violet-500/20 border-violet-500/50 text-violet-400 shadow-[0_0_10px_rgba(139,92,246,0.2)]"
+                                    ? "bg-slate-800 border-slate-600 text-slate-200"
                                     : "bg-slate-900/50 border-slate-700 text-slate-500 hover:border-slate-500 hover:text-slate-300"
                             )}
                         >
@@ -78,13 +78,13 @@ export default function ConceptsPage() {
                                 {/* Header */}
                                 <div className="p-6 pb-4 flex items-start justify-between gap-4">
                                     <div>
-                                        <span className="text-[10px] font-mono text-violet-400 bg-violet-500/10 px-2 py-0.5 rounded border border-violet-500/20 mb-2 inline-block">
+                                        <span className="text-[10px] font-mono text-slate-400 bg-slate-800 px-2 py-0.5 rounded border border-slate-700 mb-2 inline-block">
                                             {concept.category.toUpperCase()}
                                         </span>
                                         <h3 className="text-xl font-bold text-slate-100 mt-1">{concept.title}</h3>
                                         <p className="text-[10px] text-slate-600 font-mono mt-1">{concept.source}</p>
                                     </div>
-                                    <BookOpen className="w-5 h-5 text-violet-400 flex-shrink-0 mt-1" />
+                                    <BookOpen className="w-5 h-5 text-slate-500 flex-shrink-0 mt-1" />
                                 </div>
 
                                 {/* Description */}

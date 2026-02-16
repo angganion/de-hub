@@ -6,44 +6,43 @@
 }
 
 :root {
-  --background: #0f172a;
-  --foreground: #e2e8f0;
-  --slate-950: #0f172a;
-  --slate-900: #0f172a; /* Customizing for deep dark */
-  --slate-800: #1e293b;
-  --slate-700: #334155;
-  --slate-400: #94a3b8;
-  --slate-500: #64748b;
-  
-  --cyan-400: #22d3ee;
-  --blue-500: #3b82f6;
-  --red-500: #ef4444;
-  --orange-500: #f97316;
-  --purple-500: #a855f7;
+  --background: #090f1a;
+  --foreground: #d4dce8;
+  --slate-950: #090f1a;
+  --slate-900: #0d1525;
+  --slate-800: #162033;
+  --slate-700: #273549;
+  --slate-400: #8895a7;
+  --slate-500: #5c6b80;
+
+  --accent: #4f8fff;
+  --accent-muted: #3a6fd4;
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
-  background-image: radial-gradient(#1e293b 1px, transparent 1px);
-  background-size: 20px 20px;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(79, 143, 255, 0.04) 0%, transparent 60%),
+    radial-gradient(rgba(22, 32, 51, 0.6) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
   min-height: 100vh;
 }
 
 /* Glassmorphism utility */
 .glass-panel {
-  background: rgba(30, 41, 59, 0.7);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(148, 163, 184, 0.1);
+  background: rgba(13, 21, 37, 0.75);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(39, 53, 73, 0.6);
   border-radius: 12px;
-  transition: all 0.3s ease;
+  transition: all 0.25s ease;
   position: relative;
 }
 
 .glass-panel:hover {
-  border-color: rgba(56, 189, 248, 0.5);
-  box-shadow: 0 0 15px rgba(56, 189, 248, 0.1);
-  transform: translateY(-2px);
+  border-color: rgba(79, 143, 255, 0.25);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+  transform: translateY(-1px);
 }
 
 /* Animations */
@@ -60,21 +59,21 @@ body {
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0f172a;
+  background: #090f1a;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #334155;
-  border-radius: 4px;
+  background: #273549;
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: #3a4f6e;
 }
 
 /* Typography Helpers */

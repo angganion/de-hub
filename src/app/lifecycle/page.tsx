@@ -34,8 +34,8 @@ const STAGES = [
         subtitle: "Persistence Layer",
         description: "Where data lives: object storage (S3, GCS), data lakes, cloud warehouses, databases. Key decisions: row vs columnar, hot vs cold, managed vs self-hosted.",
         icon: Cloud,
-        color: "from-cyan-500 to-cyan-600",
-        bgColor: "cyan",
+        color: "from-slate-500 to-slate-600",
+        bgColor: "slate",
         bestPractices: [
             "Use columnar formats (Parquet, ORC) for analytics",
             "Implement data lifecycle policies (hot → warm → cold → archive)",
@@ -114,7 +114,7 @@ export default function LifecyclePage() {
             <SectionHeader
                 title="Data Engineering Lifecycle"
                 subtitle="The core framework from 'Fundamentals of Data Engineering' — every DE project maps to this lifecycle."
-                gradient="from-cyan-400 to-blue-600"
+                gradient="from-slate-400 to-blue-600"
             />
 
             {/* Lifecycle Flow — Interactive Stages */}
@@ -133,7 +133,7 @@ export default function LifecyclePage() {
                                 className={cn(
                                     "relative flex-1 rounded-xl p-4 border transition-all cursor-pointer group text-left min-w-[140px]",
                                     isActive
-                                        ? "bg-slate-800/80 border-cyan-500/50 shadow-[0_0_20px_rgba(6,182,212,0.15)]"
+                                        ? "bg-slate-800/80 border-slate-600"
                                         : "bg-slate-900/50 border-slate-800 hover:border-slate-600 hover:bg-slate-800/30"
                                 )}
                             >
@@ -230,7 +230,7 @@ export default function LifecyclePage() {
                                 transition={{ delay: idx * 0.08 }}
                             >
                                 <GlassPanel className="p-5 border-slate-800 h-full hover:bg-slate-800/20 transition-all group">
-                                    <Icon className="w-6 h-6 text-slate-500 group-hover:text-cyan-400 transition-colors mb-3" />
+                                    <Icon className="w-6 h-6 text-slate-500 group-hover:text-slate-200 transition-colors mb-3" />
                                     <h4 className="text-sm font-bold text-slate-200 mb-2">{uc.title}</h4>
                                     <p className="text-[11px] text-slate-500 leading-relaxed">{uc.description}</p>
                                 </GlassPanel>
