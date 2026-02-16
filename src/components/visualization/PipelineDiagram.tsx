@@ -5,6 +5,7 @@ import { TOOLS } from "@/lib/constants/tools";
 import { ToolIcon } from "@/components/ui/ToolIcon";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
+import { ChevronDown } from "lucide-react";
 
 const fadeUp = (delay: number) => ({
     initial: { opacity: 0, y: 20 },
@@ -36,7 +37,7 @@ const ToolCard = ({
             <Link href={`/tools/${tool.slug}`} className="block h-full">
                 <div
                     className={cn(
-                        "glass-panel p-5 h-full flex flex-col justify-between",
+                        "glass-panel p-4 sm:p-5 h-full flex flex-col justify-between",
                         accentBorder
                     )}
                 >
@@ -53,7 +54,7 @@ const ToolCard = ({
                                 name={tool.icon}
                                 className={cn("w-6 h-6", "text-" + tool.color)}
                             />
-                            <h3 className="font-bold text-base text-slate-100">
+                            <h3 className="font-bold text-sm sm:text-base text-slate-100">
                                 {tool.name}
                             </h3>
                         </div>
@@ -128,13 +129,23 @@ const FlowArrow = ({ label, subLabel }: { label: string; subLabel?: string }) =>
     </div>
 );
 
+const MobileFlowArrow = ({ label }: { label: string }) => (
+    <div className="mobile-flow-indicator">
+        <div className="flex flex-col items-center gap-1">
+            <div className="h-4 w-px bg-slate-700" />
+            <ChevronDown className="w-3.5 h-3.5 text-slate-600" />
+        </div>
+        <p className="text-[9px] text-slate-600 font-mono">{label}</p>
+    </div>
+);
+
 export const PipelineDiagram = () => {
     return (
-        <div className="space-y-16">
+        <div className="space-y-8 sm:space-y-16">
             {/* LAYER 1: ORCHESTRATION */}
-            <motion.div {...fadeUp(0)} className="flex justify-center">
-                <Link href="/tools/apache-airflow" className="block w-72">
-                    <div className="glass-panel p-5 border-t-4 border-red-500 text-center shadow-[0_0_30px_rgba(239,68,68,0.1)]">
+            <motion.div {...fadeUp(0)} className="flex justify-center px-2 sm:px-0">
+                <Link href="/tools/apache-airflow" className="block w-full sm:w-72">
+                    <div className="glass-panel p-4 sm:p-5 border-t-4 border-red-500 text-center shadow-[0_0_30px_rgba(239,68,68,0.1)]">
                         <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
                             <span className="bg-red-500 text-white text-[10px] font-bold px-3 py-0.5 rounded-full tracking-wider">
                                 CONTROLLER
@@ -143,7 +154,7 @@ export const PipelineDiagram = () => {
                         <div className="flex justify-center mb-2">
                             <ToolIcon name="Wind" className="w-8 h-8 text-red-400" />
                         </div>
-                        <h3 className="text-xl font-bold text-slate-100">Apache Airflow</h3>
+                        <h3 className="text-lg sm:text-xl font-bold text-slate-100">Apache Airflow</h3>
                         <p className="text-xs text-slate-400 mt-2 leading-relaxed">
                             &quot;Konduktor&quot; orkestra. Bertugas menyuruh Spark jalan,
                             menunggu selesai, lalu menyuruh dbt jalan.
@@ -167,13 +178,21 @@ export const PipelineDiagram = () => {
                 </div>
             </div>
 
-            {/* LAYER 2: DATA PIPELINE (Left to Right) */}
-            <div className="grid grid-cols-1 lg:grid-cols-[auto_1fr_auto_1fr_auto_1fr_auto_1fr_auto_1fr_auto] gap-y-6 items-stretch">
+            {/* Mobile trigger indicator */}
+            <div className="lg:hidden flex justify-center">
+                <div className="flex flex-col items-center gap-1">
+                    <div className="bg-slate-900 border border-red-500/50 text-red-400 text-[9px] font-mono font-bold px-2 py-0.5 rounded">
+                        TRIGGER / SCHEDULE
+                    </div>
+                    <ChevronDown className="w-3.5 h-3.5 text-red-400/50" />
+                </div>
+            </div>
+
+            {/* LAYER 2: DATA PIPELINE (Left to Right on desktop, Top to Bottom on mobile) */}
+            {/* Desktop: Horizontal grid */}
+            <div className="hidden lg:grid grid-cols-[auto_1fr_auto_1fr_auto_1fr_auto_1fr_auto_1fr_auto] gap-y-6 items-stretch">
                 {/* 1. SOURCES */}
                 <div className="flex flex-col gap-4 justify-center">
-                    <div className="text-center mb-2 lg:hidden">
-                        <span className="text-xs font-mono text-slate-500">1. SOURCES</span>
-                    </div>
                     <SmallCard
                         iconName="Database"
                         iconColor="text-slate-400"
@@ -239,10 +258,117 @@ export const PipelineDiagram = () => {
                 <FlowArrow label="Serve Data" subLabel="Analytics" />
 
                 {/* 6. CONSUMPTION */}
-                <div className="flex flex-col gap-4 justify-center pl-0 lg:pl-2 lg:border-l lg:border-slate-800 lg:border-dashed">
-                    <div className="text-center mb-2 lg:hidden">
-                        <span className="text-xs font-mono text-slate-500">6. CONSUME</span>
-                    </div>
+                <div className="flex flex-col gap-4 justify-center pl-2 border-l border-slate-800 border-dashed">
+                    <SmallCard
+                        iconName="BarChart3"
+                        iconColor="text-green-400"
+                        title="Dashboard"
+                        subtitle="User Bisnis (Tableau / Looker)"
+                        accentBorder="border-r-4 border-green-500"
+                        delay={0.55}
+                    />
+                    <SmallCard
+                        iconName="BrainCircuit"
+                        iconColor="text-pink-400"
+                        title="Notebook"
+                        subtitle="Data Scientist"
+                        accentBorder="border-r-4 border-pink-500"
+                        delay={0.6}
+                    />
+                </div>
+            </div>
+
+            {/* Mobile: Vertical card flow */}
+            <div className="lg:hidden space-y-1 px-1">
+                {/* Mobile Section Label */}
+                <div className="text-center mb-4">
+                    <span className="text-[10px] font-mono text-slate-500 bg-slate-900 px-3 py-1 rounded border border-slate-800">
+                        DATA PIPELINE FLOW
+                    </span>
+                </div>
+
+                {/* 1. SOURCES */}
+                <div className="text-center mb-2">
+                    <span className="text-[10px] font-mono text-slate-500">① SOURCES</span>
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                    <SmallCard
+                        iconName="Database"
+                        iconColor="text-slate-400"
+                        title="PostgreSQL"
+                        subtitle="Data Transaksi User"
+                        accentBorder="border-l-4 border-slate-500"
+                        delay={0.1}
+                    />
+                    <SmallCard
+                        iconName="Globe"
+                        iconColor="text-slate-400"
+                        title="REST API"
+                        subtitle="Data Mata Uang / External"
+                        accentBorder="border-l-4 border-slate-500"
+                        delay={0.15}
+                    />
+                </div>
+
+                <MobileFlowArrow label="CDC / Push" />
+
+                {/* 2. KAFKA */}
+                <div className="text-center mb-1">
+                    <span className="text-[10px] font-mono text-slate-500">② RAW BUFFER</span>
+                </div>
+                <ToolCard
+                    toolId="apache-kafka"
+                    accentBorder="border-t-4 border-purple-500"
+                    processDesc="Data mentah di-buffer secara real-time"
+                    delay={0.2}
+                />
+
+                <MobileFlowArrow label="Subscribe → Micro-batch" />
+
+                {/* 3. SPARK */}
+                <div className="text-center mb-1">
+                    <span className="text-[10px] font-mono text-slate-500">③ HEAVY COMPUTE</span>
+                </div>
+                <ToolCard
+                    toolId="apache-spark"
+                    accentBorder="border-t-4 border-orange-500"
+                    processDesc="Processing Distributed (RAM Heavy)"
+                    delay={0.3}
+                />
+
+                <MobileFlowArrow label="Upsert / Merge → Write Parquet" />
+
+                {/* 4. ICEBERG */}
+                <div className="text-center mb-1">
+                    <span className="text-[10px] font-mono text-slate-500">④ WAREHOUSE</span>
+                </div>
+                <ToolCard
+                    toolId="apache-iceberg"
+                    accentBorder="border-t-4 border-cyan-500"
+                    processDesc="Data disimpan sebagai file Parquet"
+                    delay={0.4}
+                />
+
+                <MobileFlowArrow label="Transform → SQL Logic" />
+
+                {/* 5. dbt */}
+                <div className="text-center mb-1">
+                    <span className="text-[10px] font-mono text-slate-500">⑤ LOGIC LAYER</span>
+                </div>
+                <ToolCard
+                    toolId="dbt"
+                    accentBorder="border-t-4 border-orange-600"
+                    processDesc="CREATE TABLE AS SELECT..."
+                    delay={0.5}
+                />
+
+                <MobileFlowArrow label="Serve Data → Analytics" />
+
+                {/* 6. CONSUMPTION */}
+                <div className="text-center mb-2">
+                    <span className="text-[10px] font-mono text-slate-500">⑥ CONSUME</span>
+                </div>
+                <div className="grid grid-cols-2 gap-3">
                     <SmallCard
                         iconName="BarChart3"
                         iconColor="text-green-400"
@@ -264,21 +390,21 @@ export const PipelineDiagram = () => {
 
             {/* LAYER 2.5: CLOUD PLATFORM & STORAGE */}
             <motion.div {...fadeUp(0.55)}>
-                <div className="glass-panel p-6 bg-gradient-to-r from-indigo-950/40 via-slate-900/90 to-violet-950/40 border border-indigo-500/20 mx-auto max-w-5xl">
+                <div className="glass-panel p-4 sm:p-6 bg-gradient-to-r from-indigo-950/40 via-slate-900/90 to-violet-950/40 border border-indigo-500/20 mx-auto max-w-5xl">
                     <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                        <span className="bg-indigo-900 border border-indigo-400/50 text-indigo-300 text-xs font-bold px-4 py-1 rounded-full shadow-lg shadow-indigo-500/10">
+                        <span className="bg-indigo-900 border border-indigo-400/50 text-indigo-300 text-[10px] sm:text-xs font-bold px-3 sm:px-4 py-1 rounded-full shadow-lg shadow-indigo-500/10 whitespace-nowrap">
                             ☁️ CLOUD PLATFORM & STORAGE
                         </span>
                     </div>
 
-                    <p className="text-xs text-slate-500 text-center font-mono mb-6 mt-1">
+                    <p className="text-[10px] sm:text-xs text-slate-500 text-center font-mono mb-4 sm:mb-6 mt-2 sm:mt-1">
                         Semua komponen di atas berjalan di cloud. Berikut mapping-nya:
                     </p>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                        <div className="bg-slate-900/60 rounded-xl p-4 border border-slate-800 hover:border-purple-500/30 transition-colors">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                        <div className="bg-slate-900/60 rounded-xl p-3 sm:p-4 border border-slate-800 hover:border-purple-500/30 transition-colors">
                             <div className="flex items-center gap-2 mb-2">
-                                <ToolIcon name="Cloud" className="w-4 h-4 text-purple-400" />
+                                <ToolIcon name="Cloud" className="w-4 h-4 text-purple-400 flex-shrink-0" />
                                 <h4 className="font-bold text-xs text-purple-300">Kafka → Confluent Cloud</h4>
                             </div>
                             <p className="text-[10px] text-slate-400 leading-relaxed">
@@ -286,9 +412,9 @@ export const PipelineDiagram = () => {
                             </p>
                         </div>
 
-                        <div className="bg-slate-900/60 rounded-xl p-4 border border-slate-800 hover:border-orange-500/30 transition-colors">
+                        <div className="bg-slate-900/60 rounded-xl p-3 sm:p-4 border border-slate-800 hover:border-orange-500/30 transition-colors">
                             <div className="flex items-center gap-2 mb-2">
-                                <ToolIcon name="Zap" className="w-4 h-4 text-orange-400" />
+                                <ToolIcon name="Zap" className="w-4 h-4 text-orange-400 flex-shrink-0" />
                                 <h4 className="font-bold text-xs text-orange-300">Spark + Iceberg → Databricks</h4>
                             </div>
                             <p className="text-[10px] text-slate-400 leading-relaxed">
@@ -296,9 +422,9 @@ export const PipelineDiagram = () => {
                             </p>
                         </div>
 
-                        <div className="bg-slate-900/60 rounded-xl p-4 border border-slate-800 hover:border-blue-500/30 transition-colors">
+                        <div className="bg-slate-900/60 rounded-xl p-3 sm:p-4 border border-slate-800 hover:border-blue-500/30 transition-colors">
                             <div className="flex items-center gap-2 mb-2">
-                                <ToolIcon name="Snowflake" className="w-4 h-4 text-blue-400" />
+                                <ToolIcon name="Snowflake" className="w-4 h-4 text-blue-400 flex-shrink-0" />
                                 <h4 className="font-bold text-xs text-blue-300">dbt → Snowflake / BigQuery</h4>
                             </div>
                             <p className="text-[10px] text-slate-400 leading-relaxed">
@@ -306,9 +432,9 @@ export const PipelineDiagram = () => {
                             </p>
                         </div>
 
-                        <div className="bg-slate-900/60 rounded-xl p-4 border border-slate-800 hover:border-green-500/30 transition-colors">
+                        <div className="bg-slate-900/60 rounded-xl p-3 sm:p-4 border border-slate-800 hover:border-green-500/30 transition-colors">
                             <div className="flex items-center gap-2 mb-2">
-                                <ToolIcon name="BarChart3" className="w-4 h-4 text-green-400" />
+                                <ToolIcon name="BarChart3" className="w-4 h-4 text-green-400 flex-shrink-0" />
                                 <h4 className="font-bold text-xs text-green-300">Dashboard → Looker / Tableau</h4>
                             </div>
                             <p className="text-[10px] text-slate-400 leading-relaxed">
@@ -317,7 +443,7 @@ export const PipelineDiagram = () => {
                         </div>
                     </div>
 
-                    <div className="mt-5 bg-slate-950/60 rounded-lg p-3 border border-slate-800">
+                    <div className="mt-4 sm:mt-5 bg-slate-950/60 rounded-lg p-3 border border-slate-800">
                         <div className="flex items-start gap-2">
                             <ToolIcon name="HardDrive" className="w-4 h-4 text-indigo-400 mt-0.5 flex-shrink-0" />
                             <div>
@@ -337,16 +463,16 @@ export const PipelineDiagram = () => {
 
             {/* LAYER 3: INFRASTRUCTURE */}
             <motion.div {...fadeUp(0.6)}>
-                <div className="glass-panel p-6 bg-slate-900/90 border border-slate-700 mx-auto max-w-4xl">
+                <div className="glass-panel p-4 sm:p-6 bg-slate-900/90 border border-slate-700 mx-auto max-w-4xl">
                     <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                        <span className="bg-slate-800 border border-blue-500/50 text-blue-300 text-xs font-bold px-4 py-1 rounded-full shadow-lg">
+                        <span className="bg-slate-800 border border-blue-500/50 text-blue-300 text-[10px] sm:text-xs font-bold px-3 sm:px-4 py-1 rounded-full shadow-lg whitespace-nowrap">
                             INFRASTRUCTURE FOUNDATION
                         </span>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 mt-2">
                         <div className="flex items-start gap-3">
-                            <div className="p-2 bg-blue-900/20 rounded-lg border border-blue-500/20">
+                            <div className="p-2 bg-blue-900/20 rounded-lg border border-blue-500/20 flex-shrink-0">
                                 <ToolIcon name="Ship" className="text-blue-400 w-6 h-6" />
                             </div>
                             <div>
@@ -361,7 +487,7 @@ export const PipelineDiagram = () => {
                         </div>
 
                         <div className="flex items-start gap-3">
-                            <div className="p-2 bg-blue-900/20 rounded-lg border border-blue-500/20">
+                            <div className="p-2 bg-blue-900/20 rounded-lg border border-blue-500/20 flex-shrink-0">
                                 <ToolIcon name="Container" className="text-blue-400 w-6 h-6" />
                             </div>
                             <div>
@@ -374,7 +500,7 @@ export const PipelineDiagram = () => {
                         </div>
 
                         <div className="flex items-start gap-3">
-                            <div className="p-2 bg-purple-900/20 rounded-lg border border-purple-500/20">
+                            <div className="p-2 bg-purple-900/20 rounded-lg border border-purple-500/20 flex-shrink-0">
                                 <ToolIcon name="Hammer" className="text-purple-400 w-6 h-6" />
                             </div>
                             <div>

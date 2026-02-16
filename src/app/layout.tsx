@@ -29,7 +29,7 @@ export default function RootLayout({
         className={`${inter.variable} ${jetbrainsMono.variable} antialiased`}
       >
         <Navbar />
-        <div className="pt-24">
+        <div className="pt-14 sm:pt-24">
           {children}
         </div>
       </body>

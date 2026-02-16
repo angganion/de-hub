@@ -119,7 +119,7 @@ export default function LifecyclePage() {
 
             {/* Lifecycle Flow — Interactive Stages */}
             <div className="max-w-5xl mx-auto mb-16">
-                <div className="flex flex-col md:flex-row items-stretch justify-center gap-3">
+                <div className="flex flex-row items-stretch justify-start md:justify-center gap-3 overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 scrollbar-none">
                     {STAGES.map((stage, idx) => {
                         const Icon = stage.icon;
                         const isActive = activeStage === stage.id;
@@ -131,7 +131,7 @@ export default function LifecyclePage() {
                                 transition={{ delay: idx * 0.1 }}
                                 onClick={() => setActiveStage(isActive ? null : stage.id)}
                                 className={cn(
-                                    "relative flex-1 rounded-xl p-4 border transition-all cursor-pointer group text-left min-w-[140px]",
+                                    "relative flex-shrink-0 md:flex-1 rounded-xl p-3 sm:p-4 border transition-all cursor-pointer group text-left min-w-[120px] sm:min-w-[140px]",
                                     isActive
                                         ? "bg-slate-800/80 border-slate-600"
                                         : "bg-slate-900/50 border-slate-800 hover:border-slate-600 hover:bg-slate-800/30"

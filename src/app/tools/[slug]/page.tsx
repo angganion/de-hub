@@ -299,7 +299,7 @@ export default function ToolDetailPage() {
                                     <Code2 className="w-5 h-5 text-slate-500" />
                                     Code Example
                                 </h2>
-                                <pre className="bg-slate-950 rounded-xl p-4 overflow-x-auto border border-slate-800">
+                                <pre className="bg-slate-950 rounded-xl p-4 overflow-x-auto border border-slate-800 max-w-[calc(100vw-3rem)]">
                                     <code className="text-xs text-slate-300 font-mono whitespace-pre">
                                         {tool.codeSnippet}
                                     </code>

@@ -19,6 +19,11 @@
   --accent-muted: #3a6fd4;
 }
 
+html {
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   background-color: var(--background);
   color: var(--foreground);
@@ -27,6 +32,8 @@ body {
     radial-gradient(rgba(22, 32, 51, 0.6) 1px, transparent 1px);
   background-size: 100% 100%, 24px 24px;
   min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
 }
 
 /* Glassmorphism utility */
@@ -43,6 +50,13 @@ body {
   border-color: rgba(79, 143, 255, 0.25);
   box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
   transform: translateY(-1px);
+}
+
+/* On touch devices, disable hover transform to avoid jank */
+@media (hover: none) {
+  .glass-panel:hover {
+    transform: none;
+  }
 }
 
 /* Animations */
@@ -83,4 +97,39 @@ body {
 
 .font-sans {
   font-family: var(--font-sans), sans-serif;
+}
+
+/* Mobile-safe touch targets */
+@media (max-width: 768px) {
+
+  button,
+  a {
+    min-height: 36px;
+  }
+
+  /* Prevent horizontal scrolling on mobile */
+  .container {
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  /* Better mobile code block scrolling */
+  pre {
+    -webkit-overflow-scrolling: touch;
+    max-width: calc(100vw - 2rem);
+  }
+}
+
+/* Mobile-first flow arrow replacements */
+.mobile-flow-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.5rem 0;
+}
+
+@media (min-width: 1024px) {
+  .mobile-flow-indicator {
+    display: none;
+  }
 }
